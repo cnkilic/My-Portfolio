@@ -6,9 +6,9 @@ function Type() {
     <>
       <Typewriter
         words={[
-          "Front-End Developer",
-          "React Developer",
-          "Full-Stack Developer",
+          "Senior Frontend Developer",
+          "React & TypeScript Specialist",
+          "UI/UX Enthusiast",
         ]}
         loop={false}
         cursor

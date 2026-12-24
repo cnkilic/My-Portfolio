@@ -1,208 +1,192 @@
 import React, { useState, useEffect } from "react";
-import { IoMdDownload } from "react-icons/io";
 import { FaDownload } from "react-icons/fa6";
+import { motion, AnimatePresence } from "framer-motion";
+
+const navLinks = [
+  { label: "About", href: "#About" },
+  { label: "Projects", href: "#Projects" },
+  { label: "Experiences", href: "#Experiences" },
+  { label: "Contact", href: "#Contact" },
+];
 
 function Header() {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [currentScrollPosition, setCurrentScrollPosition] = useState(0);
   const [visible, setVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollPos = window.scrollY;
-      setCurrentScrollPosition(window.scrollY);
+      setCurrentScrollPosition(currentScrollPos);
 
       if (currentScrollPos > prevScrollPos && currentScrollPos > 30) {
-        setVisible(false);
+        setVisible(true);
+        setIsMobileMenuOpen(false);
       } else {
         setVisible(true);
       }
 
       setPrevScrollPos(currentScrollPos);
-    };
- 
-    window.addEventListener("scroll", handleScroll);
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
+      // Scroll spy
+      const sections = ["Home", "About", "Projects", "Experiences", "Contact"];
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && window.scrollY >= el.offsetTop - 200) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
-  }, [prevScrollPos, visible]);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [prevScrollPos]);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  const isScrolled = currentScrollPosition > 30;
+
   return (
     <>
-      <div
-        className={`transition-transform duration-500 ease-in-out font-semibold ${
-          visible ? "transform translate-y-0" : "transform -translate-y-full"
-        } container fixed items-center z-10 opacity-90 shadow-2xl max-w-full mx-auto py-4 px-4 sm:px-8 md:px-16 lg:px-20 xl:px-24 2xl:px-32 flex justify-between ${
-          currentScrollPosition < 30
-            ? "text-zinc-200 bg-transparent shadow-none"
-            : "text-black bg-zinc-100"
+      <motion.div
+        initial={{ y: 0 }}
+        animate={{ y: visible ? 0 : -100 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          isScrolled ? "glass shadow-lg shadow-black/20" : "bg-transparent"
         }`}
       >
-        <div className="logo flex align-middle justify-center text-center items-center">
-          <a href="#Home">
-            <h1 className="text-lg md:text-xl  xl:text-xl 2xl:text-2xl font-bold">
-              Can.dev
-            </h1>
-          </a>
-        </div>
-        <div className="flex items-center ">
-          <ul className="hidden md:flex items-center">
-            <li>
-              <a
-                className="px-4 lg:px-6 py-2  hover:border-b-4 transition-all border-slate-600"
-                href="#About"
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                className="px-4 lg:px-6 py-2 hover:border-b-4 transition-all border-slate-600"
-                href="#Projects"
-              >
-                Projects
-              </a>
-            </li>
-            <li>
-              <a
-                className="px-4 lg:px-6 py-2 hover:border-b-4 transition-all border-slate-600"
-                href="#Experiences"
-              >
-                Experiences
-              </a>
-            </li>
-            <li>
-              <a
-                className="px-4 lg:px-6 py-2 hover:border-b-4 transition-all border-slate-600"
-                href="#Contact"
-              >
-                Contact
-              </a>
-            </li>
-            <li>
-              <a
-                className={`bg-slate-700 flex flex-row gap-2 md:gap-3 rounded-full px-4 lg:px-6 py-1.5 hover:bg-slate-600 transition-all border-slate-600 ${
-                  currentScrollPosition < 30 ? "text-zinc-100" : "text-zinc-100"
-                }`}
-                href="/Can_Kilic_CV.pdf"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span>Resume</span>
-                <span className="flex items-center">
-                  <FaDownload />
-                </span>
-              </a>
-            </li>
-          </ul>
-          <button
-            className="flex flex-col gap-1 md:hidden text-3xl focus:outline-none w-8"
-            onClick={toggleMobileMenu}
-          >
-            <span
-              className={`w-5 h-0.5  ${
-                currentScrollPosition < 30 ? "bg-zinc-100" : "bg-black"
-              }`}
-            />
-            <span
-              className={`w-5 h-0.5  ${
-                currentScrollPosition < 30 ? "bg-zinc-100" : "bg-black"
-              }`}
-            />
-            <span
-              className={`w-5 h-0.5  ${
-                currentScrollPosition < 30 ? "bg-zinc-100" : "bg-black"
-              }`}
-            />
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Content Here */}
-      <div
-        className={`md:hidden bg-zinc-100 text-black shadow-lg font-bold justify-center text-center fixed flex-col top-0 z-30 left-0 right-0 duration-500 ease-in-out 
-          ${isMobileMenuOpen ? "-translate-y-0 " : "-translate-y-full"}`}
-      >
-        <div className="flex flex-row justify-between mt-4 px-4 sm:px-8">
-          <div className="logo flex align-middle justify-center text-center items-center">
-            <a href="#Home" onClick={toggleMobileMenu}>
-              <h1 className="text-lg md:text-xl xl:text-2xl font-bold">
-                Can.dev
+        <div className="max-w-full mx-auto py-4 px-4 sm:px-8 md:px-16 lg:px-20 xl:px-24 2xl:px-32 flex justify-between items-center">
+          <div className="logo">
+            <a href="#Home" className="group">
+              <h1 className="text-lg md:text-xl xl:text-xl 2xl:text-2xl font-bold text-zinc-100 group-hover:text-gradient transition-all duration-300">
+                Can<span className="text-accent-primary">.dev</span>
               </h1>
             </a>
           </div>
-          <div>
+
+          <div className="flex items-center">
+            <ul className="hidden md:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    className={`relative px-4 lg:px-5 py-2 text-sm font-medium transition-all duration-300 rounded-lg hover:text-accent-light ${
+                      activeSection === link.label.replace("#", "")
+                        ? "text-accent-primary"
+                        : "text-zinc-300"
+                    }`}
+                    href={link.href}
+                  >
+                    {link.label}
+                    {activeSection === link.label && (
+                      <motion.div
+                        layoutId="activeSection"
+                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent-primary"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                      />
+                    )}
+                  </a>
+                </li>
+              ))}
+              <li className="ml-2">
+                <a
+                  className="bg-gradient-accent flex flex-row gap-2 md:gap-3 rounded-full px-5 lg:px-6 py-2 text-sm font-semibold text-white hover:opacity-90 hover:shadow-lg hover:shadow-accent-primary/20 transition-all duration-300"
+                  href="/Can_Kilic_CV.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>Resume</span>
+                  <span className="flex items-center">
+                    <FaDownload />
+                  </span>
+                </a>
+              </li>
+            </ul>
+
+            {/* Mobile hamburger */}
             <button
-              className="md:hidden focus:outline-none"
+              className="flex flex-col gap-1.5 md:hidden focus:outline-none w-8 z-50"
               onClick={toggleMobileMenu}
+              aria-label="Toggle menu"
             >
-              <div className="w-6 h-6 flex flex-col justify-between items-center cursor-pointer relative">
-                <span className="w-5 h-0.75 bg-black transition-all transform origin-center rotate-45 absolute bottom-2"></span>
-                <span className="w-5 h-0.75 bg-black transition-all transform origin-center -rotate-45 absolute bottom-2"></span>
-              </div>
+              <motion.span
+                animate={
+                  isMobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }
+                }
+                className="w-6 h-0.5 bg-zinc-100 block origin-center"
+              />
+              <motion.span
+                animate={isMobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
+                className="w-6 h-0.5 bg-zinc-100 block"
+              />
+              <motion.span
+                animate={
+                  isMobileMenuOpen
+                    ? { rotate: -45, y: -7 }
+                    : { rotate: 0, y: 0 }
+                }
+                className="w-6 h-0.5 bg-zinc-100 block origin-center"
+              />
             </button>
           </div>
         </div>
-        <div>
-          <ul className="py-5">
-            <li>
-              <a
-                className="block px-4 py-2 hover:bg-slate-100 transition-all "
-                href="#About"
-                onClick={toggleMobileMenu}
+      </motion.div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="md:hidden fixed inset-0 z-30 glass flex flex-col items-center justify-center"
+          >
+            <ul className="flex flex-col items-center gap-6">
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                >
+                  <a
+                    className="text-2xl font-semibold text-zinc-200 hover:text-accent-primary transition-colors"
+                    href={link.href}
+                    onClick={toggleMobileMenu}
+                  >
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+              <motion.li
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.1 }}
               >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 hover:bg-slate-100 transition-all"
-                href="#Projects"
-                onClick={toggleMobileMenu}
-              >
-                Projects
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 hover:bg-slate-100 transition-all"
-                href="#Experiences"
-                onClick={toggleMobileMenu}
-              >
-                Experiences
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 hover:bg-slate-100 transition-all"
-                href="#Contact"
-                onClick={toggleMobileMenu}
-              >
-                Contact
-              </a>
-            </li>
-            <li>
-              <a
-                className="mt-1 bg-slate-700 text-zinc-100 flex items-center gap-2 w-fit mx-auto md:gap-3 rounded-full px-4 lg:px-6 py-1.5 hover:bg-slate-600 transition-all border-slate-600 "
-                href="/Can_Kilic_CV.pdf"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span>Resume</span>
-                <span className="flex items-center">
+                <a
+                  className="bg-gradient-accent flex items-center gap-2 rounded-full px-6 py-2.5 text-white font-semibold hover:opacity-90 transition-all"
+                  href="/Can_Kilic_CV.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>Resume</span>
                   <FaDownload />
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
+                </a>
+              </motion.li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
