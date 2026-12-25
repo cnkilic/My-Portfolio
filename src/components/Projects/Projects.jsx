@@ -49,7 +49,7 @@ const projectData = [
       "AGGrid", "AntDesign", "ReactQuery", "Storybook",
     ],
     externalLink: "https://www.inavitas.com/enms",
-    image: "/assets/images/dashboardEms.png",
+    image: "/assets/images/dashboardEms.webp",
     imgLocation: "left",
   },
   {
@@ -63,7 +63,7 @@ const projectData = [
       "MobX", "SCSS", "Jest", "Playwright", "Chart.js", "AntDesign",
     ],
     externalLink: "https://www.inavitas.com/plant-scada",
-    image: "/assets/images/scadaGE.svg",
+    image: "/assets/images/scadaGE.webp",
     imgLocation: "right",
   },
   {
@@ -74,7 +74,7 @@ const projectData = [
     ],
     techStacks: ["HTML5", "CSS3", "Bootstrap", "Sass", "JavaScript", "Gulp.js"],
     externalLink: "https://www.teknikkart.com.tr/",
-    image: "/assets/images/tKartwBg.png",
+    image: "/assets/images/tKartwBg.webp",
     imgLocation: "left",
   },
   {
@@ -85,7 +85,7 @@ const projectData = [
     techStacks: ["React", "CSS3", "JavaScript", "Firebase"],
     gitHubLink: "https://github.com/cnkilic/Food-Order-App",
     externalLink: "https://food-order-app-reactmeals.netlify.app/",
-    image: "/assets/images/chefsMeals.png",
+    image: "/assets/images/chefsMeals.webp",
   },
   {
     title: "Great Quotes",
@@ -95,7 +95,7 @@ const projectData = [
     techStacks: ["React.js", "CSS3", "JavaScript", "Firebase"],
     gitHubLink: "https://github.com/cnkilic/Great-Quotes-App",
     externalLink: "https://great-quotes-app-react.netlify.app/",
-    image: "/assets/images/greatQuotes.png",
+    image: "/assets/images/greatQuotes.webp",
   },
   {
     title: "Expense Table",
@@ -105,7 +105,7 @@ const projectData = [
     techStacks: ["React", "JavaScript", "CSS3"],
     gitHubLink: "https://github.com/cnkilic/Expense-Table-Chart",
     externalLink: "https://expense-table-chart.netlify.app/",
-    image: "/assets/images/expenseTable.png",
+    image: "/assets/images/expenseTable.webp",
   },
   {
     title: "Simon Game",
@@ -115,7 +115,7 @@ const projectData = [
     techStacks: ["JavaScript", "HTML5", "CSS3"],
     gitHubLink: "https://github.com/cnkilic/The_Simon_Game",
     externalLink: "https://cnkilic.github.io/The_Simon_Game/",
-    image: "/assets/images/simonGame.png",
+    image: "/assets/images/simonGame.webp",
   },
   {
     title: "Drum Kit",
@@ -125,7 +125,7 @@ const projectData = [
     techStacks: ["JavaScript", "HTML5", "CSS3"],
     gitHubLink: "https://github.com/cnkilic/Drum_Kit",
     externalLink: "https://cnkilic.github.io/Drum_Kit/",
-    image: "/assets/images/drumKit.png",
+    image: "/assets/images/drumKit.webp",
   },
 ];
 

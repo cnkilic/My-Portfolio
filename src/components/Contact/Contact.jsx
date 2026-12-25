@@ -97,7 +97,7 @@ function Contact() {
             speed={5}
             factor={1.5}
             style={{
-              backgroundImage: `url("/assets/images/dunya2.png")`,
+              backgroundImage: `url("/assets/images/dunya2.webp")`,
               backgroundPosition: "center",
               backgroundSize: "cover",
               height: "1300px",
